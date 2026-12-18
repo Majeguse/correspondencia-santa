@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), system-ui, sans-serif;
+  --font-handwriting: var(--font-caveat), cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.25), transparent 38%),
+    radial-gradient(circle at 82% 14%, rgba(251, 191, 36, 0.22), transparent 36%),
+    radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.16), transparent 45%),
+    linear-gradient(175deg, #0b1d45 0%, #14366e 52%, #1d4e89 100%);
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+.magic-card {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 24px 50px -12px rgba(7, 17, 42, 0.45),
+    0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.postcard-candy-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ef4444 0px,
+    #ef4444 14px,
+    #ffffff 14px,
+    #ffffff 24px,
+    #10b981 24px,
+    #10b981 38px,
+    #ffffff 38px,
+    #ffffff 48px
+  );
+}
+
+.snowflake {
+  position: fixed;
+  top: -2rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 8px rgba(186, 230, 253, 0.8);
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  animation: snowfall linear infinite;
+}
+
+.twinkle-bulb {
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(24px, 106vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .twinkle-bulb {
+    animation: none;
+  }
 }

@@ -1,0 +1,38 @@
+import { NextResponse } from "next/server";
+import { getFirestore } from "@/lib/firestore";
+
+export async function GET() {
+  try {
+    const db = getFirestore();
+    const snapshot = await db
+      .collection("cartas")
+      .orderBy("createdAt", "desc")
+      .limit(20)
+      .get();
+
+    const cartas = snapshot.docs.map((doc) => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        nombre: data.nombre || "Anónimo",
+        ciudad: data.ciudad || "",
+        respuesta: data.respuesta || "",
+        personalidad: data.personalidad || "Santa Clásico + Maker/Tech",
+        createdAt: data.createdAt?.toDate
+          ? data.createdAt.toDate().toISOString()
+          : null,
+      };
+    });
+
+    return NextResponse.json(
+      { cartas },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (error) {
+    console.error("Error leyendo cartas recientes:", error);
+    return NextResponse.json(
+      { error: "No pudimos abrir el buzón de cartas recientes." },
+      { status: 500 }
+    );
+  }
+}
