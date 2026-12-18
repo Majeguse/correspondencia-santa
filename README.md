@@ -3,7 +3,7 @@
 Aplicación web navideña construida con **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Google Gen AI SDK (`@google/genai`)** sobre **Vertex AI** y **Cloud Firestore**, desplegada en **Google Cloud Run** para el reto *12 días de Gemini* (Código Facilito + Google).
 
 ## URL en producción
-- **Cloud Run:** https://correspondencia-santa-225345540733.us-central1.run.app
+- **Cloud Run:** https://correspondencia-santa-68186198043.us-central1.run.app
 
 ## Servicio de datos
 - **Cloud Firestore** (modo Native, base `(default)`, colección `cartas`)
@@ -25,7 +25,7 @@ Reglas estrictas para responder cada carta:
 ```bash
 npm install
 gcloud auth application-default login
-gcloud config set project gdp-event-jo7ytl
-gcloud auth application-default set-quota-project gdp-event-jo7ytl
+gcloud config set project santa-gemini-mg26
+gcloud auth application-default set-quota-project santa-gemini-mg26
 npm run dev
 ```

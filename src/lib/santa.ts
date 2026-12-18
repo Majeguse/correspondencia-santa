@@ -47,7 +47,7 @@ function generarRespuestaPlantilla(input: CartaInput): RespuestaSanta {
 export async function generarRespuesta(
   input: CartaInput
 ): Promise<RespuestaSanta> {
-  const project = process.env.GOOGLE_CLOUD_PROJECT || "gdp-event-jo7ytl";
+  const project = process.env.GOOGLE_CLOUD_PROJECT || "santa-gemini-mg26";
   const location = process.env.GOOGLE_CLOUD_LOCATION || "global";
   const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 

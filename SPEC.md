@@ -35,8 +35,8 @@ Construir y desplegar en Google Cloud Run la aplicación web **"La Correspondenc
 npm install
 # (Opcional para usar Gemini en local con Vertex AI)
 gcloud auth application-default login
-gcloud config set project gdp-event-jo7ytl
-gcloud auth application-default set-quota-project gdp-event-jo7ytl
+gcloud config set project santa-gemini-mg26
+gcloud auth application-default set-quota-project santa-gemini-mg26
 
 npm run dev
 ```
@@ -44,7 +44,7 @@ Abrir `http://localhost:3000`.
 
 ## Cómo desplegar en Cloud Run
 ```bash
-gcloud run deploy correspondencia-santa --source . --region us-central1 --allow-unauthenticated --set-env-vars GOOGLE_CLOUD_PROJECT=gdp-event-jo7ytl,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.8-flash
+gcloud run deploy correspondencia-santa --source . --region us-central1 --allow-unauthenticated --set-env-vars "GOOGLE_CLOUD_PROJECT=santa-gemini-mg26,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.8-flash"
 ```
 
 ## Decisiones tomadas
